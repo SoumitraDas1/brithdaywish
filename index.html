@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A birthday surprise for you</title>
+<meta name="claude:search" content="A scroll-through birthday surprise page for phones. Open a gift, flip photos, pop balloons, scratch a hidden message, blow out candles and open a letter, on a plum and gold starry design.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#2a0f3d;--ink:#fff3e6;--gold:#ffc85c;--pink:#ff5c8a;--mint:#7be0c3;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 Nunito,sans-serif;text-align:center;overflow-x:hidden}
+section{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:40px 22px}
+h1,h2{font-family:'Young Serif',serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2.4rem,11vw,4rem);color:var(--gold)}
+h2{font-size:1.8rem}
+button{font:800 1rem Nunito,sans-serif;background:var(--pink);color:#2a0f3d;border:0;border-radius:40px;padding:14px 28px;cursor:pointer}
+.big{font-size:8rem;background:none;padding:0;animation:w 1.4s infinite}
+@keyframes w{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(-9deg)}90%{transform:rotate(9deg)}}
+.ph{width:min(78vw,320px);aspect-ratio:4/5;border-radius:6px;object-fit:cover;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--pink),var(--gold));color:#2a0f3d;font-weight:800;background-size:cover;background-position:center}
+.pol{background:var(--ink);padding:12px 12px 16px;border-radius:8px;color:#2a0f3d;transform:rotate(-3deg)}
+.flip{perspective:900px;cursor:pointer;background:none;padding:0;color:inherit}
+.in{position:relative;transition:transform .8s;transform-style:preserve-3d}
+.on .in{transform:rotateY(180deg)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{position:absolute;inset:0;transform:rotateY(180deg);background:var(--mint);color:#2a0f3d;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:24px;font:1.5rem 'Young Serif',serif}
+#balls{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;max-width:340px}
+#balls button{width:86px;height:108px;border-radius:50%;font-size:1.1rem;padding:4px}
+.sc{position:relative}
+.sc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;border-radius:6px}
+.cake{font-size:7rem;line-height:1}
+#fl{font-size:2.2rem;letter-spacing:14px}
+#letter{display:none;background:var(--ink);color:#2a0f3d;border-radius:10px;padding:26px;max-width:360px;text-align:left}
+.c{position:fixed;top:-20px;pointer-events:none;animation:f 3s linear forwards;z-index:9}
+@keyframes f{to{transform:translateY(110vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.big,.c{animation:none}.c{display:none}}
+.tk{background:var(--ink);color:#2a0f3d;border-radius:12px;padding:20px;width:min(100%,340px);border-left:10px dashed var(--pink);text-align:left}
+#ride{height:320vh;display:block;padding:0;min-height:0}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:30px}
+#train{display:flex;align-items:flex-end;gap:6px;width:max-content;will-change:transform}
+.car{position:relative;width:150px;height:130px;background:#1f5fa8;border-radius:12px;border-bottom:14px solid #173f70;display:flex;align-items:center;justify-content:center;animation:j .35s infinite alternate}
+.car:after,.car:before{content:'';position:absolute;bottom:-30px;left:18px;width:26px;height:26px;border-radius:50%;background:#111;border:5px dotted #aaa;animation:sp .6s linear infinite}
+.car:before{left:auto;right:18px}
+.win{width:112px;height:80px;border:4px solid var(--gold);border-radius:8px;background:var(--pink) center/cover;font-size:.8rem;color:#2a0f3d;display:flex;align-items:center;justify-content:center}
+.eng{background:#c0392b;border-bottom-color:#7d241b;border-radius:60px 12px 12px 12px;font:800 1rem Nunito;text-align:center}
+.track{height:14px;margin-top:-8px;background:repeating-linear-gradient(90deg,#8a6a55 0 8px,transparent 8px 26px);border-top:3px solid #bbb}
+@keyframes j{to{translate:0 -3px}}
+@keyframes sp{to{rotate:360deg}}
+.shake{animation:sh .1s 12}
+@keyframes sh{50%{translate:8px 0}}
+@media(prefers-reduced-motion:reduce){.car,.car:after,.car:before,.shake{animation:none}}
+</style>
+</head>
+<body>
+<div id="lock" style="position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px">
+<h2>🔒 Only for the birthday girl</h2>
+<label for="pw">Enter the secret word<br><small>Hint: the sweetest part of a birthday</small></label>
+<input id="pw" type="password" autocomplete="off" autocapitalize="off" style="font:inherit;text-align:center;padding:12px;border-radius:30px;border:2px solid var(--gold);width:min(100%,260px)">
+<button id="unlock">Unlock my surprise</button>
+<p id="err" aria-live="polite"></p>
+</div>
+<section>
+<h1>Someone has a birthday</h1>
+<p>Tap the gift. Gently. Or not.</p>
+<button class="big" id="gift" aria-label="Open the gift">🎁</button>
+<h2 id="yay" hidden>Happy birthday!<br>Now scroll down ↓</h2>
+</section>
+
+<section>
+<h2>Your ticket is confirmed</h2>
+<div class="tk"><b>🚆 Birthday Express · 25122</b><br>From: Last Year<br>To: Your Happiest Year<br>Date: 25 December<br>Seat: Right next to my heart<br>Status: CNF ✅ (no waiting list for you)</div>
+<button id="ann">📢 Hear the announcement</button>
+<p id="atext" aria-live="polite"></p>
+</section>
+
+<section id="ride">
+<div class="stick">
+<h2 id="stn">Keep scrolling, the train is coming</h2>
+<div><div id="train">
+<div class="car eng">BIRTHDAY<br>EXPRESS 🚩</div>
+<div class="car"><div class="win" data-p="5">Photo 1</div></div>
+<div class="car"><div class="win" data-p="6">Photo 2</div></div>
+<div class="car"><div class="win" data-p="7">Photo 3</div></div>
+<div class="car"><div class="win" data-p="8">Photo 4</div></div>
+<div class="car"><div class="win" data-p="9">Photo 5</div></div>
+</div><div class="track" style="margin-top:28px"></div></div>
+<p>☕ “Chai, garam chai!” and one slice of cake, please</p>
+</div>
+</section>
+
+<section>
+<h2>Where the smiles began</h2>
+<div class="pol"><div class="ph" data-p="0">Photo 1</div><p>My favourite view</p></div>
+</section>
+
+<section>
+<h2>This one has a secret</h2>
+<button class="flip" aria-label="Flip the photo"><div class="in"><div class="ph face" data-p="1">Photo 2<br>tap to flip</div><div class="back face">Your laugh can fix my worst day.</div></div></button>
+<p>Tap the photo</p>
+</section>
+
+<section>
+<h2>Pop all five balloons</h2>
+<div id="balls"></div>
+<p id="words" aria-live="polite">Each one hides something about you.</p>
+</section>
+
+<section>
+<h2>Scratch to reveal</h2>
+<div class="sc"><div class="ph" data-p="2">Photo 3</div><canvas id="cv"></canvas></div>
+<p>Rub the gold with your finger</p>
+</section>
+
+<section>
+<h2>Make a wish</h2>
+<div><div id="fl">🔥🔥🔥</div><div class="cake">🎂</div></div>
+<button id="blow">Blow out the candles</button>
+<p id="wish" hidden>Wish sent. I hope every bit of it comes true.</p>
+<div class="pol"><div class="ph" data-p="3">Photo 4</div><p>Born on Christmas, a gift ever since 🎄</p></div>
+</section>
+
+<section>
+<h2>Emergency chain</h2>
+<p>Pull only if it’s someone’s birthday.</p>
+<button id="chain">⛓️ Pull the chain</button>
+<h2 id="stop" hidden>Train stopped!<br>Reason: too much cuteness on board 🥰</h2>
+</section>
+
+<section>
+<h2>One last surprise</h2>
+<button id="open">💌 Open your letter</button>
+<div id="letter"><p>Happy birthday!<br><br>December 25th is special to the world for one reason, and to me for one more: you. Thank you for every smile, every silly moment and every bit of kindness. I hope this year is as lovely as you are.</p></div>
+<div class="pol"><div class="ph" data-p="4">Photo 5</div><p>Here’s to many more</p></div>
+<button id="more">Celebrate again 🎉</button>
+</section>
+
+<script>
+const PHOTOS=["2.jpg","1.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"];
+const $=s=>document.querySelector(s);
+document.querySelectorAll('[data-p]').forEach(e=>{const u=PHOTOS[e.dataset.p];if(u){e.style.backgroundImage=`url(${u})`;e.textContent=''}});
+function party(){for(let i=0;i<60;i++){const s=document.createElement('span');s.className='c';s.textContent=['🎉','✨','💖','⭐','🎈'][i%5];s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';document.body.append(s);setTimeout(()=>s.remove(),4200)}}
+$('#gift').onclick=e=>{e.target.textContent='🥳';$('#yay').hidden=false;party()};
+$('.flip').onclick=e=>e.currentTarget.classList.toggle('on');
+let n=0;
+['Kind','Funny','Beautiful','Strong','Loved'].forEach((w,i)=>{const b=document.createElement('button');b.textContent='🎈';b.style.background=['#ff5c8a','#ffc85c','#7be0c3'][i%3];b.onclick=()=>{b.textContent=w;b.disabled=true;if(++n==5){$('#words').textContent='All five. And that is only the start.';party()}};$('#balls').append(b)});
+const ST=['Smile Junction 😊','Laughter Central 😂','Memory Road 📸','Dream Nagar ✨','Happy Birthday Terminus 🎂'];
+function ride(){const r=$('#ride').getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),t=$('#train');t.style.transform=`translateX(${innerWidth*.6-p*(t.offsetWidth-innerWidth*.1)}px)`;if(p>0)$('#stn').textContent='Now arriving: '+ST[Math.min(4,p*5|0)]}
+addEventListener('scroll',ride,{passive:true});addEventListener('resize',ride);ride();
+$('#ann').onclick=()=>{const m='Yatrigan kripya dhyan dein. Birthday Express platform number twenty five par aa rahi hai. Happy birthday!';$('#atext').textContent=m;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m);u.lang='en-IN';u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+$('#chain').onclick=()=>{document.querySelector('#stop').hidden=false;const s=$('#stop').parentElement;s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');party()};
+document.body.style.overflow='hidden';
+const tryPw=()=>{if($('#pw').value.trim().toLowerCase()==='cake'){$('#lock').remove();document.body.style.overflow='';scrollTo(0,0);party()}else $('#err').textContent='Not quite. Try again, birthday girl.'};
+$('#unlock').onclick=tryPw;$('#pw').onkeydown=e=>{if(e.key=='Enter')tryPw()};
+const cv=$('#cv'),x=cv.getContext('2d');cv.width=320;cv.height=400;
+x.fillStyle='#ffc85c';x.fillRect(0,0,320,400);x.fillStyle='#2a0f3d';x.font='800 24px sans-serif';x.textAlign='center';x.fillText('Scratch me ✨',160,205);
+x.globalCompositeOperation='destination-out';
+cv.onpointermove=cv.onpointerdown=e=>{if(e.pointerType=='mouse'&&!e.buttons)return;const r=cv.getBoundingClientRect();x.beginPath();x.arc((e.clientX-r.left)*320/r.width,(e.clientY-r.top)*400/r.height,30,0,7);x.fill()};
+$('#blow').onclick=()=>{$('#fl').textContent='💨💨💨';$('#wish').hidden=false;party()};
+$('#open').onclick=e=>{e.target.hidden=true;$('#letter').style.display='block';party()};
+$('#more').onclick=party;
+</script>
+</body>
+</html>
